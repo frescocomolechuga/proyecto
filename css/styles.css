@@ -1,0 +1,966 @@
+/* SECCIÓN DE VARIABLES GLOBALES: Aquí definimos colores y valores que usaremos en todo el documento para facilitar el mantenimiento */
+:root {
+    /* Define el color principal de la marca (un turquesa vibrante) */
+    --primary-color: #0dbeb2; 
+    /* Define el color principal cuando pasamos el ratón por encima (un tono un poco más oscuro) */
+    --primary-hover: #0a9b91;
+    /* Define el color de acento o realce (un coral suave para botones y detalles) */
+    --accent-color: #ff6b6b; 
+    /* Define el color de acento cuando el botón está en estado hover */
+    --accent-hover: #e05b5b;
+    /* Color de fondo principal de la aplicación (blanco puro) */
+    --bg-color: #ffffff;
+    /* Color de fondo alternativo para algunas secciones para dar contraste (un azul muy clarito) */
+    --bg-light: #f4fcfc;
+    /* Color del texto principal para que sea legible (gris casi negro) */
+    --text-dark: #333333;
+    /* Color para textos secundarios o con menos importancia (gris medio) */
+    --text-light: #666666;
+    /* Definición de una sombra suave para las cajas y tarjetas, dándoles profundidad */
+    --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.05);
+    /* Radio de las esquinas redondeadas que usaremos por defecto en las cajas */
+    --border-rad: 15px;
+    /* Configuración por defecto de las transiciones (animaciones) para que sean fluidas */
+    --transition: all 0.3s ease;
+}
+
+/* RESETEO BÁSICO: Eliminamos los márgenes y rellenos que traen los navegadores por defecto para tener control total */
+* {
+    /* Quita los márgenes exteriores de todos los elementos */
+    margin: 0;
+    /* Quita los rellenos interiores de todos los elementos */
+    padding: 0;
+    /* Hace que el tamaño total de los elementos incluya el padding y el borde, evitando que se desborden */
+    box-sizing: border-box;
+    /* Define la tipografía principal del proyecto priorizando Segoe UI */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Estilos básicos para el cuerpo de la página (la etiqueta body) */
+body {
+    /* Aplica el color de fondo definido en las variables */
+    background-color: var(--bg-color);
+    /* Aplica el color de texto definido en las variables */
+    color: var(--text-dark);
+    /* Define el espacio entre líneas para que los textos no se vean apretados */
+    line-height: 1.6;
+    /* Evita que aparezca la barra de desplazamiento horizontal si algún elemento sobresale */
+    overflow-x: hidden;
+}
+
+/* Estilos para todos los enlaces (etiqueta <a>) */
+a {
+    /* Elimina el subrayado que los enlaces tienen por defecto */
+    text-decoration: none;
+    /* Hace que el enlace herede el color de su contenedor padre */
+    color: inherit;
+}
+
+/* Estilos para las listas (etiqueta <ul>) */
+ul {
+    /* Quita los puntos frontales de los elementos de lista */
+    list-style: none;
+}
+
+/* Clase contenedora para centrar el contenido y que no ocupe todo el ancho en pantallas grandes */
+.container {
+    /* Define el ancho máximo que puede alcanzar el contenido */
+    max-width: 1200px;
+    /* Centra el contenedor horizontalmente */
+    margin: 0 auto;
+    /* Añade un pequeño respiro a los lados para que el contenido no toque los bordes en móviles */
+    padding: 0 20px;
+}
+
+/* Estilos para los títulos de sección principales */
+.section-title {
+    /* Centra el texto del título */
+    text-align: center;
+    /* Define un tamaño de letra grande y llamativo */
+    font-size: 2.5rem;
+    /* Usa el color de texto oscuro */
+    color: var(--text-dark);
+    /* Añade separación por debajo para despegarlo del siguiente contenido */
+    margin-bottom: 40px;
+    /* Permite posicionar elementos internos de forma absoluta respecto al título */
+    position: relative;
+}
+
+/* Creación de una pequeña línea decorativa debajo del título de sección */
+.section-title::after {
+    /* Obligatorio para generar el pseudo-elemento */
+    content: '';
+    /* Hace que se comporte como un bloque independiente para darle ancho y alto */
+    display: block;
+    /* Define el ancho de la línea decorativa */
+    width: 60px;
+    /* Define el grosor de la línea */
+    height: 4px;
+    /* Usa el color principal turquesa */
+    background-color: var(--primary-color);
+    /* Centra la línea y la separa un poco del texto */
+    margin: 10px auto 0;
+    /* Redondea un poco las puntas de la línea */
+    border-radius: 2px;
+}
+
+/* ESTILOS COMUNES PARA BOTONES: Definimos la apariencia base de los botones */
+.btn-primary, .btn-secondary {
+    /* Aplica relleno interior al botón (arriba/abajo y lados) */
+    padding: 12px 28px;
+    /* Quita el borde que tienen los botones por defecto */
+    border: none;
+    /* Redondea los botones completamente en los laterales (estilo píldora) */
+    border-radius: 30px;
+    /* Hace que el texto del botón sea negrita */
+    font-weight: bold;
+    /* Cambia el cursor al pasar por encima para indicar que es clicable */
+    cursor: pointer;
+    /* Aplica la transición suave definida en las variables */
+    transition: var(--transition);
+    /* Define el tamaño de fuente del texto del botón */
+    font-size: 1rem;
+}
+
+/* Estilo específico para el botón principal (llamada a la acción) */
+.btn-primary {
+    /* Usa el color de acento coral de fondo */
+    background-color: var(--accent-color);
+    /* Pone el texto en color blanco */
+    color: white;
+    /* Añade una sombra con el mismo color del botón para un efecto moderno */
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+/* Efecto visual cuando el usuario pasa el ratón sobre un botón principal */
+.btn-primary:hover {
+    /* Cambia el color a uno un poco más oscuro */
+    background-color: var(--accent-hover);
+    /* Hace que el botón suba ligeramente (efecto de elevación) */
+    transform: translateY(-2px);
+}
+
+/* Estilo para el botón secundario (normalmente dentro de las tarjetas de producto) */
+.btn-secondary {
+    /* Usa el color principal turquesa de fondo */
+    background-color: var(--primary-color);
+    /* Pone el texto en color blanco */
+    color: white;
+    /* Hace que ocupe todo el ancho disponible de su contenedor */
+    width: 100%;
+    /* Añade un margen superior para separarlo del contenido de arriba */
+    margin-top: 15px;
+}
+
+/* Efecto visual al pasar el ratón sobre el botón secundario */
+.btn-secondary:hover {
+    /* Cambia el color de fondo por el tono hover del turquesa */
+    background-color: var(--primary-hover);
+}
+
+/* ESTILOS DEL ENCABEZADO (HEADER) */
+header {
+    /* Fondo blanco sólido por defecto */
+    background-color: var(--bg-color);
+    /* Hace que el menú de arriba se quede siempre visible al hacer scroll */
+    position: fixed;
+    /* Lo ancla al borde superior de la ventana */
+    top: 0;
+    /* Se asegura de que ocupe todo el ancho de la pantalla */
+    width: 100%;
+    /* Lo pone por encima de cualquier otro elemento de la web */
+    z-index: 1000;
+    /* Aplica la transición suave por si cambia alguna propiedad */
+    transition: var(--transition);
+    /* Añade una sombrita muy sutil en la parte inferior */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* Estilo que se añade al header mediante JS cuando el usuario baja por la página */
+header.scrolled {
+    /* Reduce la altura del header para que ocupe menos espacio visual */
+    padding: 5px 0;
+    /* Cambia el fondo a un blanco casi opaco (95%) */
+    background-color: rgba(255, 255, 255, 0.95);
+    /* Crea un efecto de cristal esmerilado en el fondo */
+    backdrop-filter: blur(10px);
+}
+
+/* Distribución del contenido dentro del header */
+.header-content {
+    /* Usa flexbox para alinear el logo, el menú y las acciones */
+    display: flex;
+    /* Separa los tres grupos de elementos uniformemente */
+    justify-content: space-between;
+    /* Centra los elementos verticalmente */
+    align-items: center;
+    /* Define la altura máxima del header */
+    height: 80px;
+}
+
+/* Estilos para el bloque del logotipo */
+.logo {
+    /* Alinea el icono y el texto horizontalmente */
+    display: flex;
+    /* Alinea verticalmente los elementos internos del logo */
+    align-items: center;
+    /* Añade una separación entre la imagen y el texto */
+    gap: 10px;
+    /* Tamaño de letra para el nombre de la papelería */
+    font-size: 1.8rem;
+    /* Grosor de letra extra negrita */
+    font-weight: 800;
+    /* Color de marca turquesa para el nombre */
+    color: var(--primary-color);
+}
+
+/* Ajustes para la imagen del logo dentro del bloque logo */
+.logo img {
+    /* Redondea la imagen del logo en forma de círculo */
+    border-radius: 50%;
+}
+
+/* Estilos para la lista dentro del menú de navegación */
+.main-nav ul {
+    /* Coloca los elementos del menú uno al lado de otro */
+    display: flex;
+    /* Añade espacio entre cada opción del menú */
+    gap: 25px;
+}
+
+/* Estilos para los enlaces del menú principal */
+.main-nav a {
+    /* Define texto seminegrita para que se lea bien */
+    font-weight: 600;
+    /* Color de texto oscuro estándar */
+    color: var(--text-dark);
+    /* Aplica la transición suave para que el cambio de color sea bonito */
+    transition: var(--transition);
+}
+
+/* Efecto al pasar el ratón por las opciones del menú */
+.main-nav a:hover {
+    /* Cambia el color del texto al color principal de la marca */
+    color: var(--primary-color);
+}
+
+/* Contenedor de las acciones rápidas del header (buscador y carrito) */
+.header-actions {
+    /* Coloca buscador y carrito en fila circular */
+    display: flex;
+    /* Centra verticalmente los elementos */
+    align-items: center;
+    /* Separación entre el buscador y el icono del carrito */
+    gap: 20px;
+}
+
+/* Estilos para la caja de búsqueda del material escolar */
+.search-box {
+    /* Alinea el input y el botón de búsqueda horizontalmente */
+    display: flex;
+    /* Color de fondo gris muy claro para diferenciarlo del header */
+    background-color: #f0f0f0;
+    /* Bordes muy redondeados para que parezca una cápsula */
+    border-radius: 20px;
+    /* Espacio interior para que el texto no toque los bordes */
+    padding: 5px 15px;
+}
+
+/* Estilos para el campo de entrada de texto del buscador */
+.search-box input {
+    /* Quita el borde por defecto del input */
+    border: none;
+    /* Hace que el fondo sea transparente para usar el del contenedor padre */
+    background: transparent;
+    /* Elimina el contorno azul que ponen los navegadores al escribir */
+    outline: none;
+    /* Pequeño espacio interior */
+    padding: 5px;
+}
+
+/* Estilos para el botón de la lupa dentro del buscador */
+.search-box button {
+    /* Quita el borde del botón */
+    border: none;
+    /* Quita el fondo del botón */
+    background: transparent;
+    /* Muestra el puntero de mano al pasar el ratón */
+    cursor: pointer;
+}
+
+/* Estilo para el icono del carrito de la compra */
+.cart {
+    /* Define un tamaño de letra grande para el icono (emoji 🛒) */
+    font-size: 1.5rem;
+    /* Necesario para posicionar el contador de productos relativo al carrito */
+    position: relative;
+    /* Indica que se puede pulsar */
+    cursor: pointer;
+}
+
+/* Estilo para el numerito rojo que indica cuántos productos hay en el carrito */
+.cart-count {
+    /* Posiciona el circulito en la esquina superior derecha del carrito */
+    position: absolute;
+    /* Desplaza un poco hacia arriba para que sobresalga */
+    top: -5px;
+    /* Desplaza un poco hacia la derecha */
+    right: -10px;
+    /* Color de fondo coral llamativo */
+    background-color: var(--accent-color);
+    /* Color de texto blanco para contraste */
+    color: white;
+    /* Tamaño de fuente pequeñito */
+    font-size: 0.8rem;
+    /* Relleno alrededor del número para formar el círculo */
+    padding: 2px 6px;
+    /* Hace que el fondo sea un círculo perfecto */
+    border-radius: 50%;
+    /* Texto en negrita para resaltar */
+    font-weight: bold;
+}
+
+/* SECCIÓN HERO (LA PORTADA PRINCIPAL) */
+#hero {
+    /* Margen superior para que el contenido no quede debajo del menú fijo */
+    padding: 140px 0 80px;
+    /* Fondo con degradado suave en diagonal entre dos tonos claros */
+    background: linear-gradient(135deg, var(--bg-light) 0%, #e0f7fa 100%);
+}
+
+/* Distribución del contenido dentro de la portada */
+.hero-container {
+    /* Usa flexbox para poner texto a un lado e imagen al otro */
+    display: flex;
+    /* Alinea ambos verticalmente en el centro */
+    align-items: center;
+    /* Deja espacio automático entre los dos bloques */
+    justify-content: space-between;
+    /* Añade separación si se juntan */
+    gap: 50px;
+}
+
+/* Bloque contenedor del texto del hero */
+.hero-text {
+    /* Ocupa el espacio disponible proporcionalmente */
+    flex: 1;
+}
+
+/* Título gigante del hero */
+.hero-text h1 {
+    /* Tamaño de fuente muy grande (3.5 veces el estándar) */
+    font-size: 3.5rem;
+    /* Estrecha el espacio entre líneas para que las dos líneas del título estén juntas */
+    line-height: 1.1;
+    /* Separación con el párrafo de abajo */
+    margin-bottom: 20px;
+    /* Color de texto oscuro principal */
+    color: var(--text-dark);
+}
+
+/* Resalte de color dentro del título principal */
+.hero-text h1 span {
+    /* Se aplica el color turquesa de la marca a las palabras 'cobra vida' */
+    color: var(--primary-color);
+}
+
+/* Párrafo descriptivo debajo del título de portada */
+.hero-text p {
+    /* Tamaño de letra un poco más grande de lo normal para que se lea fácil */
+    font-size: 1.2rem;
+    /* Color gris medio para que no pese tanto visualmente como el título */
+    color: var(--text-light);
+    /* Separación con el botón que viene después */
+    margin-bottom: 30px;
+}
+
+/* Bloque contenedor de la imagen del hero */
+.hero-img {
+    /* Ocupa la otra mitad del espacio disponible */
+    flex: 1;
+}
+
+/* Estilos visuales para la imagen principal de la portada */
+.hero-img img {
+    /* Se asegura de que no se pase del ancho de su contenedor padre */
+    width: 100%;
+    /* Aplica los bordes redondeados estándar */
+    border-radius: var(--border-rad);
+    /* Añade una sombra suave para que parezca que flota */
+    box-shadow: var(--shadow-soft);
+    /* Aplica la animación de 'flotar' definida más abajo */
+    animation: float 4s ease-in-out infinite;
+}
+
+/* DEFINICIÓN DE LA ANIMACIÓN DE FLOTAR (efecto de subir y bajar suavemente) */
+@keyframes float {
+    /* Posición inicial en el suelo */
+    0% { transform: translateY(0px); }
+    /* A mitad de animación (2s), sube 15 píxeles */
+    50% { transform: translateY(-15px); }
+    /* Al final vuelve a la posición original creando un bucle infinito */
+    100% { transform: translateY(0px); }
+}
+
+/* SECCIÓN DEL BANNER DE PROMOCIONES (Barra de ventajas) */
+#promo-banner {
+    /* Color de fondo turquesa sólido para que destaque mucho */
+    background-color: var(--primary-color);
+    /* Texto en blanco sobre el fondo oscuro turquesa */
+    color: white;
+    /* Relleno arriba y abajo para darle grosor a la barra */
+    padding: 30px 0;
+}
+
+/* Contenedor de los elementos del banner */
+.promo-container {
+    /* Alinea las ventajas en fila horizontal */
+    display: flex;
+    /* Reparte los elementos con espacio equitativo entre ellos */
+    justify-content: space-around;
+    /* Si no caben en una línea (móvil), saltan a la siguiente */
+    flex-wrap: wrap;
+    /* Separación mínima entre elementos */
+    gap: 20px;
+}
+
+/* Estilo para cada bloque individual de promoción (icono + texto) */
+.promo-item {
+    /* Alinea el icono al lado del texto */
+    display: flex;
+    /* Centra verticalmente el contenido del item */
+    align-items: center;
+    /* Espacio entre el icono gigante y el bloque de texto */
+    gap: 15px;
+}
+
+/* Estilo para el icono de la promoción (emoji) */
+.promo-icon {
+    /* Tamaño de fuente muy grande para que destaque como un símbolo */
+    font-size: 2.5rem;
+}
+
+/* Título de la promoción (ej. 'Envío Gratis') */
+.promo-item h3 {
+    /* Tamaño de fuente moderado */
+    font-size: 1.1rem;
+    /* Separación con la descripción de debajo */
+    margin-bottom: 5px;
+}
+
+/* Texto descriptivo de la promoción */
+.promo-item p {
+    /* Tamaño de fuente ligeramente menor */
+    font-size: 0.9rem;
+    /* Pone el texto un poco translúcido para jerarquizarlo respecto al título */
+    opacity: 0.9;
+}
+
+/* SECCIÓN DE LISTADO DE PRODUCTOS */
+#productos-section {
+    /* Añade espacio arriba, abajo y a los lados */
+    padding: 80px 20px;
+}
+
+/* Clase para manejar las categorías de productos que vamos alternando */
+.product-category {
+    /* Por defecto ocultamos todas las categorías; el JS se encargará de mostrar una */
+    display: none; 
+    /* Aplica una animación de entrada suave cuando se muestre */
+    animation: fadeIn 0.5s ease;
+}
+
+/* Esta clase se añade vía JavaScript para que la categoría 'activa' sea visible */
+.product-category.active {
+    /* Cambia de oculto a bloque visible */
+    display: block; 
+}
+
+/* Título que describe qué categoría estamos viendo en ese momento */
+.product-category h3 {
+    /* Centra el texto en la pantalla */
+    text-align: center;
+    /* Usa un color gris más suave para que el título de sección mande */
+    color: var(--text-light);
+    /* Separación con la rejilla de productos */
+    margin-bottom: 30px;
+    /* Estilo cursivo para darle un toque más elegante */
+    font-style: italic;
+}
+
+/* Rejilla inteligente de productos (Layout de rejilla o grid) */
+.product-grid {
+    /* Define un sistema de cuadrícula */
+    display: grid;
+    /* Crea columnas automáticas que se ajustan solas (mínimo 280px por tarjeta) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Añade un espacio de 30 píxeles entre todas las tarjetas */
+    gap: 30px;
+}
+
+/* Estilo para cada tarjeta individual de producto (Card) */
+.card {
+    /* Fondo blanco para que los productos resalten */
+    background: white;
+    /* Esquinas redondeadas según la variable global */
+    border-radius: var(--border-rad);
+    /* Espacio interior para que el contenido no pegue al borde */
+    padding: 20px;
+    /* Aplica la sombra suave definida arriba */
+    box-shadow: var(--shadow-soft);
+    /* Centra todo el contenido de la tarjeta (imagen, texto, precio) */
+    text-align: center;
+    /* Permite animaciones suaves al interactuar */
+    transition: var(--transition);
+    /* Añade un borde gris muy clarito para definir la silueta de la tarjeta */
+    border: 1px solid #f0f0f0;
+}
+
+/* Efecto visual cuando el cursor se posa sobre la tarjeta de producto */
+.card:hover {
+    /* Sube la tarjeta 10 píxeles hacia arriba (sensación táctil) */
+    transform: translateY(-10px);
+    /* Aumenta la intensidad de la sombra para acentuar el efecto de vuelo */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Estilos para la imagen del producto dentro de la tarjeta */
+.card img {
+    /* Ocupa todo el ancho de la tarjeta */
+    width: 100%;
+    /* Altura fija para que todas las tarjetas se vean iguales independientemente de la foto */
+    height: 200px;
+    /* Ajusta la imagen para que llene el espacio sin deformarse (cortando lo necesario) */
+    object-fit: cover;
+    /* Bordes un poco menos redondeados que la tarjeta exterior */
+    border-radius: 10px;
+    /* Separación con el nombre del producto de abajo */
+    margin-bottom: 15px;
+}
+
+/* Nombre del producto (ej: Bolígrafo Pikachu) */
+.card h4 {
+    /* Tamaño de fuente medio-bajo */
+    font-size: 1.2rem;
+    /* Pequeña separación inferior */
+    margin-bottom: 10px;
+}
+
+/* Descripción corta del producto */
+.card p {
+    /* Tamaño de fuente discreto */
+    font-size: 0.9rem;
+    /* Color gris medio */
+    color: var(--text-light);
+    /* Separación con el precio */
+    margin-bottom: 15px;
+    /* Altura mínima para que si un texto es más corto que otro, los botones sigan alineados */
+    min-height: 40px;
+}
+
+/* Texto del precio del producto */
+.card .price {
+    /* Se comporta como bloque para que ocupe su propia línea */
+    display: block;
+    /* Tamaño de fuente grande para que el usuario sepa rápido cuánto cuesta */
+    font-size: 1.5rem;
+    /* Letra gruesa (negrita) */
+    font-weight: bold;
+    /* Usa el turquesa de la marca para que el precio sea positivo visualmente */
+    color: var(--primary-color);
+}
+
+/* ANIMACIÓN DE APARECER (Usada al cambiar de categorías de productos) */
+@keyframes fadeIn {
+    /* Empieza siendo invisible y con un tamaño un pelín más pequeño (98%) */
+    from { opacity: 0; transform: scale(0.98); }
+    /* Termina siendo totalmente visible y a su tamaño real (100%) */
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* SECCIÓN DEL CARRUSEL DE NOVEDADES (Últimos productos) */
+#latest-products {
+    /* Color de fondo suave para diferenciar esta sección del blanco */
+    background-color: var(--bg-light);
+    /* Relleno arriba y abajo considerable */
+    padding: 80px 0;
+}
+
+/* Contenedor principal que actúa como ventana para el carrusel */
+.carousel-container {
+    /* Oculta todo lo que sobresalga horizontalmente (solo vemos las fotos del centro) */
+    overflow: hidden;
+    /* Ocupa todo el ancho del contenedor padre */
+    width: 100%;
+    /* Añade un poco de espacio libre arriba y abajo para que las sombras se vean bien */
+    padding: 20px 0;
+}
+
+/* La pista interna sobre la que se mueven los productos (animada por JS) */
+.carousel-track {
+    /* Coloca los productos en una fila infinita horizontalmente */
+    display: flex;
+    /* Separación entre cada producto circular */
+    gap: 30px;
+}
+
+/* Estilo para cada producto dentro del carrusel circular */
+.circular-card {
+    /* Hace que cada producto ocupe exactamente el 25% del ancho menos el espacio del gap */
+    flex: 0 0 calc(25% - 22.5px); 
+    /* Alinea imagen y texto en columna */
+    display: flex;
+    /* Dirección vertical para los elementos internos */
+    flex-direction: column;
+    /* Centra la imagen y el texto horizontalmente respecto a su propio bloque */
+    align-items: center;
+    /* Centra el texto */
+    text-align: center;
+}
+
+/* Estilos específicos para la imagen circular del producto */
+.circular-card img {
+    /* Define un tamaño cuadrado exacto */
+    width: 150px;
+    /* Define la altura igual al ancho */
+    height: 150px;
+    /* Hace que la imagen sea un círculo perfecto */
+    border-radius: 50%;
+    /* Asegura que la imagen encaje bien en el círculo sin deformarse */
+    object-fit: cover;
+    /* Sombrita para darle profundidad */
+    box-shadow: var(--shadow-soft);
+    /* Separación con el texto de abajo */
+    margin-bottom: 15px;
+    /* Borde blanco grueso alrededor de la foto para darle un toque premium */
+    border: 4px solid white;
+    /* Transición suave para el efecto hover */
+    transition: var(--transition);
+}
+
+/* Efecto cuando pasas el ratón sobre un producto del carrusel circular */
+.circular-card:hover img {
+    /* La foto crece un 10% */
+    transform: scale(1.1);
+    /* El borde blanco cambia a turquesa */
+    border-color: var(--primary-color);
+}
+
+/* Nombre del producto debajo de la foto circular */
+.circular-card p {
+    /* Peso de fuente negrita */
+    font-weight: bold;
+    /* Color de texto oscuro estándar */
+    color: var(--text-dark);
+}
+
+/* SECCIÓN BENEFICIOS/CLIENTE */
+#hazte-cliente {
+    /* Relleno superior e inferior */
+    padding: 80px 0;
+}
+
+/* Caja de diseño para la zona de fidelización */
+.cliente-container {
+    /* Pone texto a un lado e imagen al otro */
+    display: flex;
+    /* Centra ambos bloques verticalmente */
+    align-items: center;
+    /* Espacio entre los bloques */
+    gap: 50px;
+    /* Color de fondo levemente rosado para llamar la atención sin ser agresivo */
+    background-color: #fdf5f5;
+    /* Relleno generoso dentro de la caja */
+    padding: 50px;
+    /* Bordes redondeados según el estándar del proyecto */
+    border-radius: 20px;
+}
+
+/* Columna de información del cliente */
+.cliente-info {
+    /* Ocupa la mitad del espacio */
+    flex: 1;
+}
+
+/* Título de la sección de fidelización */
+.cliente-info h2 {
+    /* Tamaño de letra grande y amigable */
+    font-size: 2.5rem;
+    /* Separación con el texto de abajo */
+    margin-bottom: 15px;
+}
+
+/* Color destacado dentro del título del cliente */
+.cliente-info h2 span {
+    /* Usa el color coral de acento */
+    color: var(--accent-color);
+}
+
+/* Párrafo inicial de invitación */
+.cliente-info > p {
+    /* Espacio antes de empezar la lista de beneficios */
+    margin-bottom: 25px;
+    /* Tamaño de fuente ligeramente aumentado */
+    font-size: 1.1rem;
+}
+
+/* Estilos para la lista de ventajas (checkmarks) */
+.beneficios-list {
+    /* Separación inferior antes del botón */
+    margin-bottom: 30px;
+}
+
+/* Cada ventaja individual de la lista */
+.beneficios-list li {
+    /* Espacio entre cada punto de la lista */
+    margin-bottom: 12px;
+    /* Tamaño de fuente cómodo para leer */
+    font-size: 1.05rem;
+}
+
+/* Columna de la imagen o gráfica de la tarjeta */
+.cliente-img {
+    /* Ocupa la otra mitad del espacio */
+    flex: 1;
+}
+
+/* Estilo para la imagen promocional de la tarjeta */
+.cliente-img img {
+    /* Ocupa todo el ancho de su mitad */
+    width: 100%;
+    /* Bordes redondeados estándar */
+    border-radius: var(--border-rad);
+    /* Sombra proyectada con una inclinación lateral para realismo */
+    box-shadow: 10px 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ESTILOS DEL PIE DE PÁGINA (FOOTER) */
+footer {
+    /* Color de fondo casi negro puro para elegancia */
+    background-color: #222;
+    /* Color de texto blanco/gris sobre fondo oscuro */
+    color: white;
+    /* Relleno generoso arriba y menos abajo para la franja final */
+    padding: 60px 0 20px;
+}
+
+/* Distribución de las columnas del footer mediante grid */
+.footer-container {
+    /* Sistema de cuadrícula para las 4 columnas */
+    display: grid;
+    /* Crea tantas columnas como quepan (mínimo 200px), llenando el espacio */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Espacio entre columnas y filas si saltan */
+    gap: 40px;
+    /* Separación con la línea de copyright de abajo */
+    margin-bottom: 40px;
+}
+
+/* Títulos de las columnas del pie de página */
+.footer-col h4 {
+    /* Color turquesa para los títulos */
+    color: var(--primary-color);
+    /* Separación con los enlaces o contactos de abajo */
+    margin-bottom: 20px;
+    /* Tamaño de fuente medio */
+    font-size: 1.2rem;
+}
+
+/* Estilos comunes para párrafos y enlaces dentro de las columnas del footer */
+.footer-col p, .footer-col ul li {
+    /* Color gris claro sobre negro para que sea legible sin brillar demasiado */
+    color: #bbb;
+    /* Separación entre líneas de texto */
+    margin-bottom: 10px;
+    /* Tamaño de fuente un poco reducido */
+    font-size: 0.95rem;
+}
+
+/* Efecto hover al pasar el ratón por los enlaces del footer */
+.footer-col ul li a:hover {
+    /* Cambia el texto al color principal turquesa */
+    color: var(--primary-color);
+}
+
+/* Contenedor de las redes sociales en el footer */
+.social-links {
+    /* Coloca los enlaces uno debajo de otro */
+    display: flex;
+    /* Define la dirección vertical */
+    flex-direction: column;
+    /* Pequeño espacio entre cada red social */
+    gap: 10px;
+}
+
+/* Estilos bases para los enlaces sociales */
+.social-links a {
+    /* Color gris suave por defecto */
+    color: #bbb;
+}
+
+/* Hover específico para las redes sociales */
+.social-links a:hover {
+    /* Al pasar el ratón se iluminan en color coral */
+    color: var(--accent-color);
+}
+
+/* Franja inferior del pie de página (Copyright) */
+.footer-bottom {
+    /* Centra el texto del copyright */
+    text-align: center;
+    /* Crea una línea de separación decorativa horizontal */
+    border-top: 1px solid #444;
+    /* Espacio arriba de la línea */
+    padding-top: 20px;
+    /* Color gris más discreto para el copyright */
+    color: #888;
+    /* Tamaño de letra pequeño */
+    font-size: 0.9rem;
+}
+
+/* ADAPTACIÓN PARA DISPOSITIVOS (DISEÑO RESPONSIVO) */
+
+/* Pantallas medianas (Portátiles pequeños o Tablets grandes) */
+@media (max-width: 992px) {
+    /* Hacemos que la portada y la zona de clientes se vean en vertical */
+    .hero-container, .cliente-container {
+        /* Pone una caja encima de la otra */
+        flex-direction: column;
+        /* Centra el texto en este modo vertical */
+        text-align: center;
+    }
+    
+    /* Reducimos un poco el tamaño del título principal para que no se desborde */
+    .hero-text h1 { font-size: 2.8rem; }
+    
+    /* El carrusel ahora mostrará 2 productos por vista en lugar de 4 */
+    .circular-card {
+        /* 50% de ancho con ajuste del gap */
+        flex: 0 0 calc(50% - 15px); 
+    }
+}
+
+/* Pantallas pequeñas (Móviles) */
+@media (max-width: 768px) {
+    /* Ocultamos el menú de navegación para ganar espacio (simplificación de este curso) */
+    .main-nav { display: none; }
+    
+    /* El banner turquesa de promos se pone en vertical */
+    .promo-container { 
+        /* Elementos uno debajo de otro */
+        flex-direction: column; 
+        /* Alineados a la izquierda en lugar de centrados */
+        align-items: flex-start; 
+    }
+    
+    /* El carrusel ahora solo muestra 1 producto a la vez ocupando toda la pantalla */
+    .circular-card {
+        /* Ancho completo del carrusel */
+        flex: 0 0 100%; 
+    }
+}
+
+/* ESTILOS DE LA VENTANA MODAL (EL FORMULARIO DE REGISTRO) */
+.modal {
+    /* Ocultamos la ventana por defecto cuando cargamos la web */
+    display: none; 
+    /* La fijamos para que cubra toda la pantalla incluso al hacer scroll */
+    position: fixed;
+    /* Capa muy alta para que esté encima de todo */
+    z-index: 2000;
+    /* Posición inicial arriba a la izquierda */
+    left: 0;
+    top: 0;
+    /* Ancho completo de la ventana */
+    width: 100%;
+    /* Alto completo de la ventana */
+    height: 100%;
+    /* Fondo oscuro semi-transparente para oscurecer la web de detrás */
+    background-color: rgba(0,0,0,0.6);
+    /* Desenfoca un poco lo que hay detrás para dar elegancia */
+    backdrop-filter: blur(5px);
+}
+
+/* La caja blanca interna de la ventana modal */
+.modal-content {
+    /* Color de fondo blanco sólido */
+    background-color: white;
+    /* Centrado automático y margen superior del 10% */
+    margin: 10% auto;
+    /* Relleno interior para el formulario */
+    padding: 30px;
+    /* Esquinas redondeadas según el diseño general */
+    border-radius: var(--border-rad);
+    /* Ancho flexible según el dispositivo */
+    width: 90%;
+    /* Ancho máximo razonable para un formulario en PC */
+    max-width: 500px;
+    /* Necesario para posicionar el botón de la 'X' */
+    position: relative;
+    /* Sombras potentes para que destaque sobre el fondo negro */
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    /* Aplica la animación de bajar el telón al aparecer */
+    animation: slideDown 0.4s ease;
+}
+
+/* DEFINICIÓN DE LA ANIMACIÓN DE CAÍDA DEL MODAL */
+@keyframes slideDown {
+    /* Empieza 50 píxeles más arriba y siendo invisible */
+    from { transform: translateY(-50px); opacity: 0; }
+    /* Termina en su posición natural y totalmente visible */
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* El botón de cerrar (X) en la esquina del modal */
+.close-modal {
+    /* Posicionamiento libre dentro del modal */
+    position: absolute;
+    /* Distancia desde el borde derecho */
+    right: 20px;
+    /* Distancia desde el borde superior */
+    top: 15px;
+    /* Tamaño grande para que sea fácil darle con el ratón o el dedo */
+    font-size: 28px;
+    /* Indica que es clicable */
+    cursor: pointer;
+    /* Color gris discreto */
+    color: var(--text-light);
+}
+
+/* DISEÑO DEL FORMULARIO INTERNO */
+.form-group {
+    /* Espacio entre cada campo del formulario (Nombre, Email, etc.) */
+    margin-bottom: 15px;
+    /* Alineación de texto a la izquierda */
+    text-align: left;
+}
+
+/* Etiquetas encima de los campos (Ej: 'Nombre completo') */
+.form-group label {
+    /* Se comporta como bloque para que ocupe toda su línea y fuerce el input debajo */
+    display: block;
+    /* Pequeña separación con el cuadro de texto */
+    margin-bottom: 5px;
+    /* Texto en seminegrita */
+    font-weight: 600;
+}
+
+/* Estilos para los cuadros de texto donde el usuario escribe */
+.form-group input {
+    /* Se asegura de que utilicen todo el ancho del formulario */
+    width: 100%;
+    /* Relleno interior para que el texto al escribir no esté pegado al borde */
+    padding: 12px;
+    /* Borde gris fino estándar */
+    border: 1px solid #ddd;
+    /* Bordes un poco redondeados para armonizar con la web */
+    border-radius: 8px;
+    /* Quita el resaltado azul por defecto de algunos navegadores */
+    outline: none;
+}
+
+/* Efecto cuando el usuario hace clic dentro de un campo para escribir */
+.form-group input:focus {
+    /* El borde cambia a color turquesa para indicar que está activo */
+    border-color: var(--primary-color);
+}

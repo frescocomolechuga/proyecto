@@ -1,0 +1,484 @@
+<!-- Declaración del tipo de documento HTML5 para que el navegador sepa qué versión de HTML estamos usando -->
+<!DOCTYPE html>
+<!-- Inicio de la etiqueta raíz del documento, definimos el idioma como español -->
+<html lang="es">
+<!-- Sección de metadatos, configuraciones y recursos externos que no se ven directamente en la página -->
+<head>
+    <!-- Define la codificación de caracteres UTF-8 para mostrar correctamente tildes y caracteres especiales -->
+    <meta charset="UTF-8">
+    <!-- Configura la escala visual para que el sitio web se adapte correctamente a dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define el título que se mostrará en la pestaña superior del navegador -->
+    <title>Scholar | Papelería Mágica</title>
+    <!-- Vincula el archivo CSS de estilos, apuntando a la nueva carpeta 'css' -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Vincula el archivo JavaScript de lógica, apuntando a la nueva carpeta 'js' y usando 'defer' para cargar tras el HTML -->
+    <script src="js/script.js" defer></script>
+<!-- Cierre de la sección de metadatos -->
+</head>
+<!-- Inicio del cuerpo de la página, donde se encuentra todo el contenido visible -->
+<body>
+
+    <!-- Encabezado principal de la página que contiene el logo, la navegación y acciones -->
+    <header id="main-header">
+        <!-- Contenedor centralizado para mantener el contenido alineado y con márgenes -->
+        <div class="container header-content">
+            <!-- Sección del logotipo de la marca -->
+            <div class="logo">
+                <!-- Nombre de la marca al lado del logo -->
+                <span>Scholar</span>
+            <!-- Fin de la sección del logo -->
+            </div>
+            
+            <!-- Menú de navegación principal con enlaces internos -->
+            <nav class="main-nav">
+                <!-- Lista desordenada para los elementos del menú -->
+                <ul>
+                    <!-- Elemento de la lista con enlace a la sección de inicio -->
+                    <li><a href="#hero">Inicio</a></li>
+                    <!-- Elemento de la lista con enlace a la sección de productos -->
+                    <li><a href="#productos-section">Productos</a></li>
+                    <!-- Elemento de la lista con enlace a la sección de beneficios -->
+                    <li><a href="#hazte-cliente">Beneficios</a></li>
+                    <!-- Elemento de la lista con enlace al pie de página/contacto -->
+                    <li><a href="#footer">Contacto</a></li>
+                <!-- Fin de la lista de navegación -->
+                </ul>
+            <!-- Fin del menú de navegación -->
+            </nav>
+
+            <!-- Bloque de acciones del encabezado como búsqueda y carrito -->
+            <div class="header-actions">
+                <!-- Caja de búsqueda para que el usuario encuentre productos -->
+                <div class="search-box">
+                    <!-- Campo de entrada de texto para la búsqueda -->
+                    <input type="text" placeholder="Buscar estuche, mochila...">
+                    <!-- Botón para ejecutar la búsqueda (icono de lupa) -->
+                    <button>🔍</button>
+                <!-- Fin de la caja de búsqueda -->
+                </div>
+                <!-- Icono del carrito de compras -->
+                <div class="cart">
+                    <!-- Símbolo visual del carrito -->
+                    <span class="cart-icon">🛒</span>
+                    <!-- Contador de productos añadidos al carrito, empieza en 0 -->
+                    <span class="cart-count">0</span>
+                <!-- Fin de la sección del carrito -->
+                </div>
+            <!-- Fin de las acciones del encabezado -->
+            </div>
+        <!-- Fin del contenedor del encabezado -->
+        </div>
+    <!-- Fin del encabezado principal -->
+    </header>
+
+    <!-- Sección Hero o portada principal, suele ser lo primero que se ve -->
+    <section id="hero">
+        <!-- Contenedor para alinear el contenido del hero -->
+        <div class="container hero-container">
+            <!-- Bloque de texto promocional en el hero -->
+            <div class="hero-text">
+                <!-- Título principal con una parte resaltada para llamar la atención -->
+                <h1>Donde la creatividad <span>cobra vida</span></h1>
+                <!-- Párrafo descriptivo con un mensaje inspirador -->
+                <p>Descubre nuestra nueva colección de material escolar. Diseños increíbles que harán de tu vuelta a clases una aventura de película.</p>
+                <!-- Botón de llamada a la acción para ver los productos -->
+                <button class="btn-primary">Ver Colección</button>
+            <!-- Fin del bloque de texto -->
+            </div>
+            <!-- Bloque para la imagen destacada del hero -->
+            <div class="hero-img">
+                <!-- Imagen representativa, ahora apuntando a la carpeta 'img' -->
+                <img src="img/scholar.png" alt="Material escolar cobrando vida">
+            <!-- Fin del bloque de imagen -->
+            </div>
+        <!-- Fin del contenedor hero -->
+        </div>
+    <!-- Fin de la sección hero -->
+    </section>
+
+    <!-- Banner informativo con promociones rápidas y ventajas -->
+    <section id="promo-banner">
+        <!-- Contenedor para distribuir los elementos del banner -->
+        <div class="container promo-container">
+            <!-- Primer item de promoción: Envío gratis -->
+            <div class="promo-item">
+                <!-- Icono representativo del envío -->
+                <span class="promo-icon">🚚</span>
+                <!-- Detalles de la promoción -->
+                <div>
+                    <!-- Título de la ventaja -->
+                    <h3>Envío Gratis</h3>
+                    <!-- Condición para obtener la ventaja -->
+                    <p>En pedidos superiores a 20€</p>
+                <!-- Fin de detalles -->
+                </div>
+            <!-- Fin del primer item -->
+            </div>
+            <!-- Segundo item de promoción: Unidades limitadas -->
+            <div class="promo-item">
+                <!-- Icono de urgencia/rayo -->
+                <span class="promo-icon">⚡</span>
+                <!-- Detalles de la promoción -->
+                <div>
+                    <!-- Título de aviso -->
+                    <h3>Pocas Unidades</h3>
+                    <!-- Subtexto descriptivo -->
+                    <p>¡No te quedes sin tus favoritos!</p>
+                <!-- Fin de detalles -->
+                </div>
+            <!-- Fin del segundo item -->
+            </div>
+            <!-- Tercer item de promoción: Colaboraciones -->
+            <div class="promo-item">
+                <!-- Icono de estrella/destacado -->
+                <span class="promo-icon">⭐</span>
+                <!-- Detalles de la promoción -->
+                <div>
+                    <!-- Título de exclusividad -->
+                    <h3>Colaboraciones Exclusivas</h3>
+                    <!-- Listado de marcas colaboradoras -->
+                    <p>Marvel, Pokémon y Equipos de Fútbol</p>
+                <!-- Fin de detalles -->
+                </div>
+            <!-- Fin del tercer item -->
+            </div>
+        <!-- Fin del contenedor de promociones -->
+        </div>
+    <!-- Fin de la sección de banner promocional -->
+    </section>
+
+    <!-- Sección que muestra las categorías y productos disponibles -->
+    <section id="productos-section" class="container">
+        <!-- Título de la sección de productos -->
+        <h2 class="section-title">Nuestras Categorías</h2>
+        
+        <!-- Categoría de Escritura Mágica (marcada como activa por defecto) -->
+        <div class="product-category active" id="cat-escritura">
+            <!-- Título secundario indicando el nombre de la categoría -->
+            <h3>Categoría: Escritura Mágica</h3>
+            <!-- Rejilla para organizar las tarjetas de productos -->
+            <div class="product-grid">
+                <!-- Tarjeta de producto individual: Bolígrafo Pikachu -->
+                <div class="card">
+                    <!-- Imagen del producto, ahora en la carpeta 'img' -->
+                    <img src="img/pikachu.png" alt="Bolígrafo Pokémon">
+                    <!-- Nombre del producto -->
+                    <h4>Bolígrafo Pikachu</h4>
+                    <!-- Descripción breve del producto -->
+                    <p>Tinta azul, borrable y con figura 3D.</p>
+                    <!-- Precio de venta del producto -->
+                    <span class="price">3.50€</span>
+                    <!-- Botón para añadir este producto al carrito -->
+                    <button class="btn-secondary add-cart">Añadir al carrito</button>
+                <!-- Fin de la tarjeta -->
+                </div>
+                <!-- Tarjeta de producto individual: Estuche Avengers -->
+                <div class="card">
+                    <!-- Imagen del producto, ahora en la carpeta 'img' -->
+                    <img src="img/estuche.png" alt="Estuche Marvel">
+                    <!-- Nombre del producto -->
+                    <h4>Estuche Avengers</h4>
+                    <!-- Descripción de las características -->
+                    <p>Doble compartimento, resistente al agua.</p>
+                    <!-- Precio de venta -->
+                    <span class="price">12.99€</span>
+                    <!-- Botón para añadir al carrito -->
+                    <button class="btn-secondary add-cart">Añadir al carrito</button>
+                <!-- Fin de la tarjeta -->
+                </div>
+                <!-- Tarjeta de producto individual: Pack Rotuladores -->
+                <div class="card">
+                    <!-- Imagen del producto, ahora en la carpeta 'img' -->
+                    <img src="img/pack.png" alt="Rotuladores">
+                    <!-- Nombre del producto -->
+                    <h4>Pack 24 Rotuladores</h4>
+                    <!-- Detalle del uso del producto -->
+                    <p>Punta pincel para lettering y dibujo.</p>
+                    <!-- Precio de venta -->
+                    <span class="price">18.00€</span>
+                    <!-- Botón para añadir al carrito -->
+                    <button class="btn-secondary add-cart">Añadir al carrito</button>
+                <!-- Fin de la tarjeta -->
+                </div>
+            <!-- Fin de la rejilla de productos -->
+            </div>
+        <!-- Fin de la categoría de escritura -->
+        </div>
+
+        <!-- Categoría de Organización y Mochilas (oculta por defecto mediante JS) -->
+        <div class="product-category" id="cat-organizacion">
+            <!-- Título de la categoría -->
+            <h3>Categoría: Organización y Mochilas</h3>
+            <!-- Rejilla de productos para esta categoría -->
+            <div class="product-grid">
+                <!-- Tarjeta de producto: Mochila Real Madrid -->
+                <div class="card">
+                    <!-- Imagen con dimensiones específicas, ahora en la carpeta 'img' -->
+                    <img src="img/madrid2.png" alt="Mochila Fútbol" width="40%" height="40%">
+                    <!-- Nombre del equipo/producto -->
+                    <h4>Mochila Real Madrid</h4>
+                    <!-- Funcionalidades destacadas -->
+                    <p>Ergonómica y con puerto USB.</p>
+                    <!-- Precio de venta -->
+                    <span class="price">45.00€</span>
+                    <!-- Botón para añadir al carrito -->
+                    <button class="btn-secondary add-cart">Añadir al carrito</button>
+                <!-- Fin de la tarjeta -->
+                </div>
+                <!-- Tarjeta de producto: Agenda Scholar -->
+                <div class="card">
+                    <!-- Imagen de la agenda escolar, ahora en la carpeta 'img' -->
+                    <img src="img/agenda.png" alt="Agenda">
+                    <!-- Nombre del producto -->
+                    <h4>Agenda Scholar 2026</h4>
+                    <!-- Detalles del contenido interior -->
+                    <p>Día por página con pegatinas animadas.</p>
+                    <!-- Precio de venta -->
+                    <span class="price">15.50€</span>
+                    <!-- Botón para añadir al carrito -->
+                    <button class="btn-secondary add-cart">Añadir al carrito</button>
+                <!-- Fin de la tarjeta -->
+                </div>
+                <!-- Tarjeta de producto: Pack Cuadernos -->
+                <div class="card">
+                    <!-- Imagen de los cuadernos, ahora en la carpeta 'img' -->
+                    <img src="img/A4.png" alt="Cuaderno">
+                    <!-- Cantidad y tamaño del producto -->
+                    <h4>Pack 5 Cuadernos A4</h4>
+                    <!-- Tipo de tapa y hojas -->
+                    <p>Tapa dura, hojas cuadriculadas.</p>
+                    <!-- Precio de venta -->
+                    <span class="price">10.99€</span>
+                    <!-- Botón para añadir al carrito -->
+                    <button class="btn-secondary add-cart">Añadir al carrito</button>
+                <!-- Fin de la tarjeta -->
+                </div>
+            <!-- Fin de la rejilla -->
+            </div>
+        <!-- Fin de la categoría -->
+        </div>
+    <!-- Fin de la sección de categorías -->
+    </section>
+
+    <!-- Sección de carrusel para mostrar los productos más recientes -->
+    <section id="latest-products">
+        <!-- Contenedor central -->
+        <div class="container">
+            <!-- Título de la sección de novedades -->
+            <h2 class="section-title">Últimos Productos</h2>
+            <!-- Marco exterior del carrusel para controlar lo que se ve -->
+            <div class="carousel-container">
+                <!-- Pista o carril donde están todos los productos en fila -->
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Elemento circular del carrusel: Gomas -->
+                    <div class="circular-card">
+                        <!-- Imagen redonda, ahora en la carpeta 'img' -->
+                        <img src="img/gomas.png" alt="Gomas Divertidas">
+                        <!-- Nombre del producto debajo de la imagen -->
+                        <p>Gomas Divertidas</p>
+                    <!-- Fin del elemento -->
+                    </div>
+                    <!-- Elemento circular del carrusel: Compás -->
+                    <div class="circular-card">
+                        <!-- Imagen redonda, ahora en la carpeta 'img' -->
+                        <img src="img/compas.png" alt="Compás Precisión">
+                        <!-- Nombre descriptivo -->
+                        <p>Compás Precisión</p>
+                    <!-- Fin del elemento -->
+                    </div>
+                    <!-- Elemento circular del carrusel: Acuarelas -->
+                    <div class="circular-card">
+                        <!-- Imagen redonda, ahora en la carpeta 'img' -->
+                        <img src="img/acuarela.png" alt="Acuarelas 12c">
+                        <!-- Nombre del producto -->
+                        <p>Acuarelas 12c</p>
+                    <!-- Fin del elemento -->
+                    </div>
+                    <!-- Elemento circular del carrusel: Pegamento -->
+                    <div class="circular-card">
+                        <!-- Imagen redonda, ahora en la carpeta 'img' -->
+                        <img src="img/pegamento.png" alt="Pegamento Barra">
+                        <!-- Nombre del producto -->
+                        <p>Pegamento Barra</p>
+                    <!-- Fin del elemento -->
+                    </div>
+                    <!-- Elemento circular del carrusel: Tijeras -->
+                    <div class="circular-card">
+                        <!-- Imagen redonda, ahora en la carpeta 'img' -->
+                        <img src="img/tijeras.png" alt="Tijeras Escolares">
+                        <!-- Nombre descriptivo -->
+                        <p>Tijeras Escolares</p>
+                    <!-- Fin del elemento -->
+                    </div>
+                <!-- Fin de la pista del carrusel -->
+                </div>
+            <!-- Fin del contenedor del carrusel -->
+            </div>
+        <!-- Fin del contenedor central -->
+        </div>
+    <!-- Fin de la sección de últimos productos -->
+    </section>
+
+    <!-- Sección de fidelización o beneficios para clientes -->
+    <section id="hazte-cliente">
+        <!-- Contenedor con estilo específico para esta sección -->
+        <div class="container cliente-container">
+            <!-- Bloque de información y lista de beneficios -->
+            <div class="cliente-info">
+                <!-- Título invitando a unirse, con resaltado de marca -->
+                <h2>Únete a la familia <span>Scholar</span></h2>
+                <!-- Explicación general de la tarjeta de fidelización -->
+                <p>Obtén tu tarjeta de fidelización y disfruta de ventajas únicas para la vuelta a clase.</p>
+                <!-- Lista de ventajas numeradas o con iconos -->
+                <ul class="beneficios-list">
+                    <!-- Descuento fijo en artículos seleccionados -->
+                    <li>✔️ <strong>3% de descuento</strong> en artículos de papelería, mochilas, libros y más.</li>
+                    <!-- Beneficio de sorteos exclusivos -->
+                    <li>✔️ Participa en <strong>sorteos mensuales</strong>.</li>
+                    <!-- Acceso a promociones que otros no tienen -->
+                    <li>✔️ <strong>Promociones exclusivas</strong> para clientes registrados.</li>
+                    <!-- Ventaja de envío prioritario/domicilio -->
+                    <li>✔️ <strong>Pedidos a domicilio</strong> rápidos y seguros.</li>
+                <!-- Fin de la lista de beneficios -->
+                </ul>
+                <!-- Botón para abrir el formulario de solicitud (mediante JS) -->
+                <button class="btn-primary">Solicitar Tarjeta</button>
+            <!-- Fin de la info del cliente -->
+            </div>
+            <!-- Bloque para la imagen visual de la tarjeta -->
+            <div class="cliente-img">
+                <!-- Imagen de la tarjeta de cliente, ahora en la carpeta 'img' -->
+                <img src="img/tarjeta.png" alt="Tarjeta Cliente Scholar">
+            <!-- Fin de la imagen del cliente -->
+            </div>
+        <!-- Fin del contenedor de cliente -->
+        </div>
+    <!-- Fin de la sección hazte cliente -->
+    </section>
+
+    <!-- Pie de página con información de contacto, enlaces y redes sociales -->
+    <footer id="footer">
+        <!-- Contenedor para organizar las columnas del pie de página -->
+        <div class="container footer-container">
+            <!-- Primera columna: Resumen de marca -->
+            <div class="footer-col">
+                <!-- Logo simplificado para el footer -->
+                <div class="logo">
+                    <!-- Texto blanco con estilo destacado -->
+                    <span style="color: white; font-size: 1.5rem; font-weight: bold;">Scholar</span>
+                <!-- Fin del logo footer -->
+                </div>
+                <!-- Eslogan o frase breve representativa -->
+                <p>Transformando el material escolar en aventuras diarias.</p>
+            <!-- Fin de la columna 1 -->
+            </div>
+            <!-- Segunda columna: Información de contacto directo -->
+            <div class="footer-col">
+                <!-- Título de la columna -->
+                <h4>Contacto</h4>
+                <!-- Dirección física ficticia -->
+                <p>📍 Calle de la Fantasía, 42, 51001 Ceuta</p>
+                <!-- Número de teléfono de contacto -->
+                <p>📞 +34 900 123 456</p>
+                <!-- Dirección de correo electrónico -->
+                <p>✉️ hola@scholar.es</p>
+                <!-- Horario de atención al público -->
+                <p>🕒 Lun - Sab: 09:00 - 20:30</p>
+            <!-- Fin de la columna 2 -->
+            </div>
+            <!-- Tercera columna: Accesos rápidos a páginas legales y de interés -->
+            <div class="footer-col">
+                <!-- Título de la columna de navegación -->
+                <h4>Enlaces Rápidos</h4>
+                <!-- Lista de enlaces secundarios -->
+                <ul>
+                    <!-- Enlace a la política de cambios o devoluciones -->
+                    <li><a href="#">Política de Devoluciones</a></li>
+                    <!-- Enlace a los términos legales del sitio -->
+                    <li><a href="#">Aviso Legal</a></li>
+                    <!-- Enlace para ofertas de empleo -->
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                    <!-- Enlace a las preguntas frecuentes -->
+                    <li><a href="#">FAQ</a></li>
+                <!-- Fin de la lista de enlaces -->
+                </ul>
+            <!-- Fin de la columna 3 -->
+            </div>
+            <!-- Cuarta columna: Enlaces a plataformas de redes sociales -->
+            <div class="footer-col">
+                <!-- Título de la sección social -->
+                <h4>Síguenos</h4>
+                <!-- Contenedor para los enlaces sociales -->
+                <div class="social-links">
+                    <!-- Enlace a Instagram -->
+                    <a href="#">Instagram</a>
+                    <!-- Enlace a TikTok -->
+                    <a href="#">TikTok</a>
+                    <!-- Enlace a Facebook -->
+                    <a href="#">Facebook</a>
+                <!-- Fin de los enlaces sociales -->
+                </div>
+            <!-- Fin de la columna 4 -->
+            </div>
+        <!-- Fin del contenedor de columnas -->
+        </div>
+        <!-- Franja final del pie de página con el copyright -->
+        <div class="footer-bottom">
+            <!-- Texto indicando los derechos de autor y el año -->
+            <p>&copy; 2026 Scholar. Todos los derechos reservados.</p>
+        <!-- Fin de la franja final -->
+        </div>
+    <!-- Fin del pie de página -->
+    </footer>
+
+<!-- Ventana modal de registro que aparece al pulsar solicitar tarjeta -->
+<div id="modal-registro" class="modal">
+    <!-- Caja central blanca del modal con el contenido real -->
+    <div class="modal-content">
+        <!-- Botón (pista visual 'X') para cerrar la ventana modal -->
+        <span class="close-modal">&times;</span>
+        <!-- Título del formulario dentro del modal -->
+        <h2>Solicita tu Tarjeta Scholar 🎓</h2>
+        <!-- Breve instrucción o mensaje motivador -->
+        <p>Completa tus datos y recibe beneficios mágicos.</p>
+        
+        <!-- Inicio del formulario para capturar datos del usuario -->
+        <form id="form-tarjeta">
+            <!-- Grupo de entrada para el nombre -->
+            <div class="form-group">
+                <!-- Etiqueta del campo de nombre -->
+                <label for="nombre">Nombre Completo</label>
+                <!-- Entrada de datos tipo texto, obligatoria (required) -->
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Harry Potter" required>
+            <!-- Fin del grupo de nombre -->
+            </div>
+            <!-- Grupo de entrada para el email -->
+            <div class="form-group">
+                <!-- Etiqueta del campo de correo electrónico -->
+                <label for="email">Correo Electrónico</label>
+                <!-- Entrada de datos tipo email, obligatoria y con validación de formato -->
+                <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+            <!-- Fin del grupo de email -->
+            </div>
+            <!-- Grupo de entrada para el número de teléfono -->
+            <div class="form-group">
+                <!-- Etiqueta del campo de teléfono -->
+                <label for="telefono">Teléfono</label>
+                <!-- Entrada de datos tipo tel (teléfono), opcional -->
+                <input type="tel" id="telefono" name="telefono" placeholder="600 000 000">
+            <!-- Fin del grupo de teléfono -->
+            </div>
+            <!-- Botón de envío del formulario -->
+            <button type="submit" class="btn-primary">Enviar Solicitud</button>
+        <!-- Cierre del formulario -->
+        </form>
+    <!-- Cierre de la caja del modal -->
+    </div>
+<!-- Cierre del fondo oscuro del modal -->
+</div>
+
+<!-- Cierre del cuerpo de la página -->
+</body>
+<!-- Cierre de la etiqueta html -->
+</html>
